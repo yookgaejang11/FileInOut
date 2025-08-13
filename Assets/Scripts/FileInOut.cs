@@ -46,6 +46,8 @@ public class FileInOut : MonoBehaviour
         folderPath = Path.Combine(Application.dataPath, folderName);//경로를 넣으면 순서대로 엮어줌
         txtPath = Path.Combine(Application.dataPath, folderName, textFileName);
         jsonPath = Path.Combine(Application.dataPath, folderName ,jsonFileName);
+
+        
     }
 
     // Update is called once per frame
@@ -77,6 +79,8 @@ public class FileInOut : MonoBehaviour
         File.WriteAllText(txtPath, content);
 
         Debug.Log("txt파일 저장 완료");
+
+        
     }
 
     public string LoadText()
