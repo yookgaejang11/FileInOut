@@ -32,6 +32,9 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         Invoke("SaveData", 1);
+
+       
+
     }
 
     void SaveData()
@@ -51,9 +54,9 @@ public class GameManager : MonoBehaviour
             for (int x = 0; x < map.GetLength(1); x++)
             {
                 saveMapData += map[x, z] + ",";
-                if (map[x,z] == 1)
+                if (map[z,x] == 1)
                 {
-                    occupied[x,z] = true;
+                    occupied[z,x] = true;
                 }
                 
             }
@@ -76,8 +79,8 @@ public class GameManager : MonoBehaviour
         {
             for (int x = 0; x < map.GetLength(1); x++)
             {
-                map[x, z] = int.Parse(split[x + z * map.GetLength(0)]);
-                test += map[x, z] + ",";
+                map[z, x] = int.Parse(split[x + z * map.GetLength(0)]);
+                test += map[z, x] + ",";
 
 
             }
